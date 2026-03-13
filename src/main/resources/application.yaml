@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: netflix-clone
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/netflix_clone
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 2GB
+      max-request-size: 2GB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: mymail@gmail.com
+    password: mypassword
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+          ssl:
+            trust: smtp.gmail.com
+
+jwt:
+  secret: ${JWT_SECRET:dev_secret_change_me}
+  expiration-ms: 3600000
+
+  file:
+    upload:
+      video-dir: upload/videos
+      image-dir: upload/images
